@@ -38,7 +38,7 @@ console.log(myFile.properties.audioBitrate);
 console.log(myFile.tag.title);
 ```
 
-It's important to note that loading a file will automatically create default tags so there is always a place for your tag data to be stored. For more information on default tags, see Default Tags.
+It's important to note that loading a file will automatically create default tags so there is always a place for your tag data to be stored. For more information on default tags, see [Default Tags](Default Tags).
 
 ### Tag Your File
 Now that you have a file and a unified tag to play with, you can update your tags! Although your file may have various tag formats, you can use the `tag` property of your file to change them all at once without worrying about internal implementation.
@@ -64,7 +64,7 @@ const myPicture = Picture.fromPath("path/to/my/picture.jpg");
 myFile.tag.pictures = [myPicture];
 ```
 
-Pictures also expose a unified interface for accessing information about them for the purposes of tagging. See the [Picture class docs](../blob/master/docs/classes/picture.md) for more details. For more discussion on how to use Pictures, see Pictures.
+Pictures also expose a unified interface for accessing information about them for the purposes of tagging. See the [Picture class docs](../blob/master/docs/classes/picture.md) for more details. For more discussion on how to use Pictures, see [Pictures](Pictures).
 
 ### Clearing/Removing Tags
 If for some reason you want to remove all the data in your tags, this is easily done with `clear()`:
@@ -80,7 +80,7 @@ import {TagTypes} from "node-taglib-sharp";
 myFile.removeTags(TagTypes.AllTags);
 ```
 
-You can also use `removeTags` to remove specific tags or groups of them. This is an advanced technique discussed in Advanced Tagging.
+You can also use `removeTags` to remove specific tags or groups of them. This is an advanced technique discussed in [Advanced Tagging](Advanced Tagging).
 
 ### Saving Your File
 Once you've made all the changes to your file you want to make, you'll need to save and dispose the file.
@@ -92,4 +92,4 @@ myFile.dispose();
 And that's it! Couldn't be more easy to read tags, write them, and access codec information about your media!
 
 ## Advanced Tagging
-The unified tagging interface provides any easy way to access common tags that a media file might have. But certain tagging formats may expose format-specific fields you really want to access. Or you might have a program that reads non-standard tags. In those situations, you'll want more control over your tags. `node-taglib-sharp` exposes access to the lower level objects for just this purpose. Explaining it all in the getting started guide will probably be documentation overload, so check out Advanced Tagging for more information.
+The unified tagging interface provides any easy way to access common tags that a media file might have. But certain tagging formats may expose format-specific fields you really want to access. Or you might have a program that reads non-standard tags. In those situations, you'll want more control over your tags. `node-taglib-sharp` exposes access to the lower level objects for just this purpose. Explaining it all in the getting started guide will probably be documentation overload, so check out [Advanced Tagging](Advanced Tagging) for more information.
