@@ -74,7 +74,7 @@ console.log(myTaggedFile.getTag(TagTypes.Id3v2, false).isEmpty()); // false
 console.log(myTaggedFile.getTag(TagTypes.Id3v1, false).isEmpty()); // false
 ```
 
-As you can see, any default tag type that doesn't exist is created when the file is loaded. ***A bug is already opened for tags created as defaults being empty, see #44**
+As you can see, any default tag type that doesn't exist is created when the file is loaded. The existing tags are copied into the new tag, as well.
 
 ## What About ... _No_ ... Default Tags?
 Ok, hotshot, you can have no default tags. However, two caveats:
