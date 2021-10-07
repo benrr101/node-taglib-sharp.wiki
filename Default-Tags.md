@@ -96,5 +96,5 @@ console.log(myFile.tag.title); // nothing
 This might not sound useful, but if you want to micro-manage the tags that are on files, this could be just the ticket. Make sure to read up in [Advanced Tagging](Advanced_Tagging) to explore the world of micro-managing tags.
 
 # A Couple More Notes
-* Any file type that supports multiple file types can have its default types configured. See the `*FileSettings` classes in [the docs](../blobs/master/docs/classes).
+* Any file type that supports multiple file types can have its default types configured. See the `*FileSettings` classes in [the docs](../blob/master/docs/classes).
 * The tags that exist on memory haven't been written to disk. You have to call `file.save()` to write them to disk.
