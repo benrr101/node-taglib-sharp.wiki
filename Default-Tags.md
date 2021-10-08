@@ -22,7 +22,7 @@ Let's say I really hate ID3v1 tags (I really do) and I never want new ones creat
 ```typescript
 import {File, MpegAudioFileSettings, TagTypes} from "node-taglib-sharp";
 
-MpegAudioFileSettings.defaultTags = TagTypes.Ape;
+MpegAudioFileSettings.defaultTagTypes = TagTypes.Ape;
 
 const myFile = File.createFromPath("path/to/myFile.mp3");
 console.log(myFile.tagTypesOnDisk); // 0 -> TagTypes.None
@@ -41,7 +41,7 @@ For sandwich files, and for the tag types that allow it, you can configure which
 ```typescript
 import {File, MpegAudioFile, MpegAudioFileSettings, TagTypes} from "node-taglib-sharp";
 
-MpegAudioFileSettings.defaultTags = TagTypes.Id3v2 | TagTypes.Ape;
+MpegAudioFileSettings.defaultTagTypes = TagTypes.Id3v2 | TagTypes.Ape;
 MpegAudioFileSettings.preferApeTagsAtFileEnd = false;
 MpegAudioFileSettings.preferId3v2TagsAtFileEnd = true;
 
@@ -64,7 +64,7 @@ Unless your file is brand new, it's fairly likely you'll already have tags in yo
 ```typescript
 import {File, MpegAudioFileSettings, TagTypes} from 'node-taglib-sharp';
 
-console.log(MpegAudioFileSettings.defaultTags);                    // 6 -> TagTypes.Id3v1 | TagTypes.Id3v2
+console.log(MpegAudioFileSettings.defaultTagTypes);                    // 6 -> TagTypes.Id3v1 | TagTypes.Id3v2
 
 const myTaggedFile = File.createFromPath("path/to/myId3v2TaggedFile.mp3");
 console.log(myTaggedFile.tagTypesOnDisk);                          // 4 -> TagTypes.Id3v2
@@ -77,14 +77,12 @@ console.log(myTaggedFile.getTag(TagTypes.Id3v1, false).isEmpty()); // false
 As you can see, any default tag type that doesn't exist is created when the file is loaded. The existing tags are copied into the new tag, as well.
 
 ## What About ... _No_ ... Default Tags?
-Ok, hotshot, you can have no default tags. However, two caveats:
-* This only works on file types where you can set the default
-* Any tags you set will have no effect
+Ok, hotshot, you can have no default tags. However, there's a caveat: Some file types will always have a `File.tag` object and it cannot be removed. However, just because it exists does not always mean that there's storage behind the object. For instance: 
 
 ```typescript
 import {File, MpegAudioFileSettings, TagTypes} from "node-taglib-sharp";
 
-MpegAudioFileSettings.defaultTags = TagTypes.None;
+MpegAudioFileSettings.defaultTagTypes = TagTypes.None;
 const myFile = File.createFromPath("path/to/my/file.mp3");
 console.log(myFile.tagTypesOnDisk); // 0 -> TagTypes.None
 console.log(myFile.tagTypes);       // 0 -> TagTypes.None
@@ -93,8 +91,23 @@ myFile.tag.title = "foo";
 console.log(myFile.tag.title); // nothing
 ```
 
-This might not sound useful, but if you want to micro-manage the tags that are on files, this could be just the ticket. Make sure to read up in [Advanced Tagging](Advanced_Tagging) to explore the world of micro-managing tags.
+In this case, the `File.tag` object is a `SandwichTag` that doesn't contain any tags yet. Any tag properties you write to that tag will not be stored.
+
+In other cases `File.tag` will be `undefined`. In this situation, attempting to write tag properties will throw an error:
+```typescript
+import {File, AiffAudioFileSettings, TagTypes} from "node-taglib-sharp";
+
+AiffAudioFileSettings.defaultTagTypes = TagTypes.None;
+const myFile = File.createFromPath("path/to/my/file.aiff");
+console.log(myFile.tagTypes); // 0 -> TagTypes.None
+console.log(myFile.tag);      // undefined
+myFile.tag.title = "foo";     // ERROR! 
+```
+
+Before writing to a tag, you should either leave defaults turned on or check `File.tagTypes` to make sure there are tags in memory that can hold your changes. This definitely muddies the waters and was a situation that having default tags was meant to resolve. However, sometimes you just need to have fine tune control of your tags. Make sure to read up in [Advanced Tagging](Advanced_Tagging) to explore the world of micro-managing tags.
+
+_This situation is currently in flux and may be changed in a future major release, please feel free to provide input or suggestions_
 
 # A Couple More Notes
-* Any file type that supports multiple file types can have its default types configured. See the `*FileSettings` classes in [the docs](../blob/master/docs/classes).
-* The tags that exist on memory haven't been written to disk. You have to call `file.save()` to write them to disk.
+* Any file type that supports "No Tags" will have a `*FileSettings` class where `defaultTagTypes` can be set. See [Tagging Support Table](./Tagging-Support-Table) for which tags support "no tags".
+* The tags that exist on memory haven't been written to disk. You have to call `File.save()` to write them to disk.
