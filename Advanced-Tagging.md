@@ -1,14 +1,14 @@
 # Advanced Tagging
 The original TagLib project, TagLib# and this project all aim to provide an easy to use way to tag you media without having to worry about the details of the files or tagging formats you're using. Although `node-taglib-sharp` aims for maximum compatibility, there are some situations that just can't be handled with a single "tag" interface. If you're really serious about fine-tuning your music library, are writing software for someone who is, or just curious about the implementation of tagging formats, you'll eventually need to dig deeper than unified tagging.
 
-One thing to keep in mind, each file format and tagging format is different. Although this guide does its best to describe patterns for interacting with tags, it may not cover every situation. The [API Docs](API_Docs) do a decent job of documenting specific methods, classes, etc.
+One thing to keep in mind, each file format and tagging format is different. Although this guide does its best to describe patterns for interacting with tags, it may not cover every situation. The [API Reference](05-API-Reference) do a decent job of documenting specific methods, classes, etc.
 
 # Basic Structure
-Let's start at the most basic: files have a [`Tag`](../blob/master/docs/classes/tag.md) object and a [`Properties`](../blob/master/docs/classes/properties.md) object. 
+Let's start at the most basic: files have a [`Tag`](https://github.com/benrr101/node-taglib-sharp/blob/develop/docs/classes/Tag.md) object and a [`Properties`](https://github.com/benrr101/node-taglib-sharp/blob/develop/docs/classes/Properties.md) object. 
 
-The [`Tag`](../blob/master/docs/classes/tag.md) object can either inherit directly from [`Tag`](../blob/master/docs/classes/tag.md) and represent a single tag or inherit from [`CombinedTag`](../blob/master/docs/classes/tag.ms) and represent a collection of tags. `CombinedTag` objects can also contain nested `CombinedTag` objects.
+The [`Tag`](https://github.com/benrr101/node-taglib-sharp/blob/develop/docs/classes/Tag.md) object can either inherit directly from [`Tag`](https://github.com/benrr101/node-taglib-sharp/blob/develop/docs/classes/Tag.md) and represent a single tag or inherit from [`CombinedTag`](https://github.com/benrr101/node-taglib-sharp/blob/develop/docs/classes/CombinedTag.md) and represent a collection of tags. `CombinedTag` objects can also contain nested `CombinedTag` objects.
 
-The [`Properties`](../blob/master/docs/classes/properties.md) object is essentially a collection of [`ICodec`](../blob/master/docs/interfaces/icodec.md)  objects that describe the streams inside a file. For container files (eg, MKV, MPEG), there may be more than one codec object. For strictly audio files, there will usually be one codec object. In rare circumstances where the properties couldn't be reliably read, the collection of codecs may be empty. It's important to note properties are read-only on a file.
+The [`Properties`](https://github.com/benrr101/node-taglib-sharp/blob/develop/docs/classes/Properties.md) object is essentially a collection of [`ICodec`](https://github.com/benrr101/node-taglib-sharp/blob/develop/docs/interfaces/ICodec.md) objects that describe the streams inside a file. For container files (eg, MKV, MPEG), there may be more than one codec object. For strictly audio files, there will usually be one codec object. In rare circumstances where the properties couldn't be reliably read, the collection of codecs may be empty. It's important to note properties are read-only on a file.
 
 * `File`
   * `File.tag` -> `(Tag|CombinedTag)`
