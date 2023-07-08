@@ -30,8 +30,8 @@ const myFile = File.createFromPath("path/to/my/file.mp3");
 ```
 Now you have a representation of the file you wish to tag. From there, you'll want to explore the two main properties of the `File` class:
 
-* `properties` - provides a unified way to access codec information about a file, such as duration, bitrate, or height. [See the `Properties` class for more details.](../blob/master/docs/classes/properties.md)
-* `tag` - provides a unified way to access all tags in a file at once. [See the `Tag` class for more details.](../blob/master/docs/classes/tag.md)
+* `properties` - provides a unified way to access codec information about a file, such as duration, bitrate, or height. [See the `Properties` class for more details.](../blob/master/docs/classes/Properties.md)
+* `tag` - provides a unified way to access all tags in a file at once. [See the `Tag` class for more details.](../blob/master/docs/classes/Tag.md)
 
 ```typescript
 console.log(myFile.properties.audioBitrate);
@@ -51,7 +51,7 @@ myFile.tag.performers = ["The Bravery"];
 
 You'll note that some tag properties may not be singular as you might expect. For instance, `performers` and `genre` are `string[]`s rather than a single value. See the docs for the `Tag` class for reference.
 
-It's important to note, as well, that if the tagging formats in a file don't support a particular field, setting the property will do nothing. You may encounter this if you try to set an `amazonId` on an ID3v1 tag. The value will simply be thrown away. [This preserves the behavior of TagLib# but future releases may enable configuring throwing on setting unsupported fields].
+It's important to note, as well, that if the tagging formats in a file don't support a particular field, setting the property will do nothing. You will encounter this if you try to set an `amazonId` on an ID3v1 tag, for example. The value will simply be thrown away. [This preserves the behavior of TagLib# but future releases may enable configuring throwing on setting unsupported fields].
 
 ### Attach Pictures
 After adding some tagging data, you might want to attach the cover art for the album to your file. This can also be done in a unified manner. Simply load your file from disk, add it to the `pictures` property of the `tag`, and you're all set! 
@@ -89,7 +89,7 @@ myFile.save();
 myFile.dispose();
 ```
 
-And that's it! Couldn't be more easy to read tags, write them, and access codec information about your media!
+And that's it! Couldn't be easier to read tags, write them, and access codec information about your media!
 
 ## Advanced Tagging
-The unified tagging interface provides any easy way to access common tags that a media file might have. But certain tagging formats may expose format-specific fields you really want to access. Or you might have a program that reads non-standard tags. In those situations, you'll want more control over your tags. `node-taglib-sharp` exposes access to the lower level objects for just this purpose. Explaining it all in the getting started guide will probably be documentation overload, so check out [Advanced Tagging](Advanced Tagging) for more information.
+The unified tagging interface provides any easy way to access common tags that a media file might have. But certain tagging formats may expose format-specific fields you really want to access. Or you might have a program that reads non-standard tags. In those situations, you'll want more control over your tags. `node-taglib-sharp` exposes access to the lower level objects for just this purpose. Explaining it all in the getting started guide would probably be documentation overload, so check out [Advanced Tagging](Advanced Tagging) for more information.
