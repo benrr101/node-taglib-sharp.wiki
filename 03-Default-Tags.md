@@ -109,5 +109,5 @@ Before writing to a tag, you should either leave defaults turned on or check `Fi
 _This situation is currently in flux and may be changed in a future major release, please feel free to provide input or suggestions_
 
 # A Couple More Notes
-* Any file type that supports "No Tags" will have a `*FileSettings` class where `defaultTagTypes` can be set. See [Tagging Support Table](03-Tagging-Support) for which tags support "no tags".
+* Any file type that supports "No Tags" will have a `*FileSettings` class where `defaultTagTypes` can be set. See [Tagging Support Table](02-Tagging-Support) for which tags support "no tags".
 * The tags that exist on memory haven't been written to disk. You have to call `File.save()` to write them to disk.
